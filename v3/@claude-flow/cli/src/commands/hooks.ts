@@ -1926,6 +1926,12 @@ const postTaskCommand: Command = {
       required: false
     },
     {
+      name: 'task',
+      description: 'Task description used to persist the routing outcome',
+      type: 'string',
+      required: false
+    },
+    {
       name: 'success',
       short: 's',
       description: 'Whether the task succeeded',
@@ -1959,7 +1965,7 @@ const postTaskCommand: Command = {
     }
   ],
   examples: [
-    { command: 'claude-flow hooks post-task -i task-123 --success true', description: 'Record successful completion' },
+    { command: 'claude-flow hooks post-task -i task-123 --task "Implement authentication flow" --success true', description: 'Record successful completion with a routing outcome' },
     { command: 'claude-flow hooks post-task -i task-456 --success false -q 0.3', description: 'Record failed task' }
   ],
   action: async (ctx: CommandContext): Promise<CommandResult> => {
@@ -1982,6 +1988,7 @@ const postTaskCommand: Command = {
         };
       }>('hooks_post-task', {
         taskId,
+        task: ctx.flags.task,
         success,
         quality: ctx.flags.quality,
         agent: ctx.flags.agent,
